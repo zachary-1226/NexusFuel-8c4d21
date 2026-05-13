@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}App Control Combustible {%endblock%}</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap_sketchy.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+
+    <!--DataTables-->
+    <!-- <link rel="stylesheet" href="https://cdn.datatables.net/v/bs5/jszip-3.10.1/dt-2.0.8/b-3.0.2/b-colvis-3.0.2/b-html5-3.0.2/b-print-3.0.2/cr-2.0.3/fh-4.0.1/r-3.0.2/sc-2.4.3/sl-2.0.3/datatables.min.css" rel="stylesheet"> -->
+    <link rel="stylesheet" href="{% static 'plugins/datatable/datatables.min.css' %}">
+
+    <!--Slect2-->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+
+</head>
+
+<body id="body" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+    <!--Menú -->
+    {% include "fragments/menu.html" %}
+    <!--Fin Menú-->
+    <div class="row">
+        <div class="container-sm">
+            {% block contenido %}
+            {% endblock %}
+        </div>
+    </div>
+    
+    <div class="modal fade" id="popup">
+
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js" integrity="sha512-TPh2Oxlg1zp+kz3nFA0C5vVC6leG/6mm1z9+mA81MI5eaUVqasPLO8Cuk4gMF4gUfP5etR73rgU/8PNMsSesoQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <!-- <script src="https://unpkg.com/htmx.org@2.0.0" integrity="sha384-wS5l5IKJBvK6sPTKa2WZ1js3d947pvWXbPJ1OmWfEuxLgeHcEbjUUA5i9V5ZkpCw" crossorigin="anonymous"></script> -->
+    <script src="{% static 'js/htmx.js' %}"></script>
+
+    <!--DataTables-->
+    <script src="{% static 'plugins/datatable/datatables.min.js' %}"></script>
+
+    <!--SweetAlert-->
+    <script src="{% static 'js/sweetalert.js' %} "></script>
+
+    <!-- Jquery-chained -->
+    <script src="{% static 'js/jquery.chained.min.js' %} "></script>
+
+    <!--Select2-->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+
+    <script>
+        function abrir_modal(url){
+            $("#popup").load(url,function(){
+                $(this).modal({
+                    backdrop:"static",
+                    keyboard:false
+                })
+                $(this).modal('show')
+            })
+        }
+        function cerrar_modal(){
+            $("#popup").modal("hide")
+            return false;
+        }
+    </script>
+    
+    <script>
+        var tblName = "{% block dtName %}#tbl{% endblock%}"
+        var dtColumns = [{% block dtColumns %}{% endblock%}
+            {% block dtColumnsActions %}
+            ,{data: null,
+                className: "dt-center editor-edit text-success",
+                defaultContent: '<i class="bi bi-pencil-square"></i>',
+                orderable:false
+            },
+            {data: null,
+                className: "dt-center editor-delete text-danger",
+                defaultContent: '<i class="bi bi-trash"></i>',
+                orderable:false
+            }
+            {% endblock %}]
+            var tblUrl = "{% block dtUrl %}/{% endblock %}"
+            var dtUrlEdit = "{% block dtUrlEdit %}/{% endblock %}"
+            var urlDelete = "{% block dtUrlDelete %}/{% endblock %}"
+            var descDelete = "{% block dtDescDelete %}descript,{% endblock %}"
+
+        
+    </script>
+
+    {% include "fragments/datatable.html" %}
+    {% block js %}
+    {% endblock%}
+</body>
+
+</html>

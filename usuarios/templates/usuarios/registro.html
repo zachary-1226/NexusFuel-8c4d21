@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+{% include "fragments/titulo.html" with titulo="Nuevo Usuario" %}
+
+{% include "fragments/card_start.html" with header="Registrate" %}
+    <form hx-post="{% url 'usuarios:registro' %}" hx-target="#body"
+    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+        {#% csrf_token %#}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-warning">Registrar</button>
+    </form>
+{% include "fragments/card_finish.html" %}
+{% endblock %}

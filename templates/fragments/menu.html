@@ -1,0 +1,101 @@
+{% comment %} {% load socialaccount %} {% endcomment %}
+{% comment %} {% providers_media_js %} {% endcomment %}
+
+<div class="bs-docs-section clearfix">
+    <div class="row">
+        <div class="bs-component">
+            <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">NexusFuel</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarColor01">
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">
+                                <div class="nav-link"
+                                hx-get="{% url 'core:home' %}" hx-push-url="true"
+                                hx-trigger="click"
+                                hx-target="body"
+                                hx-swap="outerHTML"
+                                style="cursor: pointer;"
+                                >Inicio</div>
+                            </li>
+
+                            <li class="nav-item">
+                                <div class="nav-link"
+                                hx-get="{% url 'usuarios:registro' %}" hx-push-url="true"
+                                hx-trigger="click"
+                                hx-target="body"
+                                hx-swap="outerHTML"
+                                style="cursor: pointer;"
+                                >Registrar</div>
+                            </li>
+
+                            {% if user.is_authenticated %}
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                                    aria-haspopup="true" aria-expanded="false">Catálogo</a>
+                                <div class="dropdown-menu">
+                                    
+                                    <a class="dropdown-item" href="#"
+                                    hx-get="{% url 'control:mark_list' %}" 
+                                    hx-triger="click" hx-target="#body"
+                                    hx-push-url="true"
+                                    style="cursor: pointer;"
+                                    >Marcas</a>
+                                    {% if perms.ctrl_comb.view_modelo %}
+                                    <a class="dropdown-item" href="{% url 'control:modelo_list' %}">Modelos</a>
+                                    {% endif %}
+                                    {% if perms.ctrl_comb.view_vehiculo %}
+                                    <a class="dropdown-item" href="{% url 'control:vehiculo_list' %}">Vehículos</a>
+                                    {% endif %}
+                                    <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#">Separated link</a>
+                                </div>
+                            </li>
+                            {% endif %}
+                            <li class="nav-item">
+                                <div class="nav-link"
+                                hx-get="{% url 'pages:about' %}" hx-push-url="true"
+                                hx-trigger="click"
+                                hx-target="body"
+                                hx-swap="outerHTML"
+                                style="cursor: pointer;"
+                                >Acerceca de...</div>
+                            </li>
+                        </ul>
+                        <div class="d-flex">
+                            {% if user.is_authenticated %}
+                            <div class="text-info"
+                            hx-get="{% url 'usuarios:logout' %}" hx-push-url="true"
+                            hx-trigger="click"
+                            hx-target="body"
+                            hx-swap="outerHTML"
+                            style="cursor: pointer;"
+                            >Logout </div>
+                            {% else %}
+                            <div class="text-info"
+                            hx-get="{% url 'usuarios:login' %}" hx-push-url="true"
+                            hx-trigger="click"
+                            hx-target="body"
+                            hx-swap="outerHTML"
+                            style="cursor: pointer;"
+                            > Login  </div>&nbsp; &nbsp;
+                            |  <div class="text-info"
+                                hx-get="{% url 'usuarios:registro' %}" hx-push-url="true"
+                                hx-trigger="click"
+                                hx-target="body"
+                                hx-swap="outerHTML"
+                                style="cursor: pointer;"
+                                > Registro  </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
